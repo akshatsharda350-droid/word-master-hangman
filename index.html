@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8fc">
+  <title>Word Master — Guess the Word</title>
+  <meta name="description" content="A fun, mobile-friendly word guessing game. Guess the hidden word before the hangman is complete!">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <button class="small-btn" id="exitBtn" aria-label="Back to menu">← Menu</button>
+      <div class="stats">
+        <span class="stat">💎 <b id="diamonds">20</b></span>
+        <span class="stat">🏆 <b id="wins">0</b></span>
+      </div>
+      <button class="icon-btn" id="pauseBtn" aria-label="Pause game">Ⅱ</button>
+    </header>
+
+    <section class="game-card" id="gameCard">
+      <p class="eyebrow">WORD MASTER</p>
+      <h1>Guess the word!</h1>
+      <div class="level-row">
+        <span id="level">LEVEL 1</span>
+        <span class="category" id="category">VERBS</span>
+      </div>
+
+      <div class="drawing-wrap">
+        <svg id="hangman" viewBox="0 0 260 230" role="img" aria-label="Hangman drawing">
+          <g class="scaffold">
+            <path d="M35 205 H225 M75 205 V20 H175 V48 M75 20 H45" />
+            <path d="M75 55 L110 20" />
+          </g>
+          <g class="person" id="person">
+            <circle class="part" data-part="0" cx="175" cy="70" r="22"/>
+            <path class="part" data-part="1" d="M175 92 V150"/>
+            <path class="part" data-part="2" d="M175 108 L145 132"/>
+            <path class="part" data-part="3" d="M175 108 L205 132"/>
+            <path class="part" data-part="4" d="M175 150 L148 185"/>
+            <path class="part" data-part="5" d="M175 150 L202 185"/>
+          </g>
+        </svg>
+      </div>
+
+      <div class="word-area" id="wordArea" aria-label="Hidden word"></div>
+      <p class="message" id="message" aria-live="polite">Choose a letter to begin.</p>
+
+      <div class="keyboard" id="keyboard" aria-label="Letter keyboard"></div>
+
+      <div class="action-row">
+        <button class="hint-btn" id="hintBtn">💡 Reveal a letter <span>10 💎</span></button>
+        <button class="secondary-btn" id="newGameBtn">New word</button>
+      </div>
+    </section>
+
+    <section class="overlay hidden" id="overlay" role="dialog" aria-modal="true">
+      <div class="dialog">
+        <div class="dialog-icon" id="dialogIcon">⏸️</div>
+        <h2 id="dialogTitle">Game paused</h2>
+        <p id="dialogText">Take a break. Your progress is safe.</p>
+        <div class="dialog-actions" id="dialogActions"></div>
+      </div>
+    </section>
+
+    <footer>Made for curious minds · Progress saves automatically on this device</footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

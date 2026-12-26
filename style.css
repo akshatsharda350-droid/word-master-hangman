@@ -1,0 +1,82 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Patrick+Hand&display=swap');
+
+:root {
+  --blue: #176da8;
+  --ink: #20242b;
+  --paper: #fbfcff;
+  --line: #dce7f5;
+  --green: #259b68;
+  --red: #e34d5b;
+  --yellow: #f5bd32;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; min-height: 100vh; color: var(--ink);
+  font-family: Nunito, system-ui, sans-serif;
+  background: radial-gradient(circle at top, #eaf3ff, #f8f9fd 55%, #e9eef7);
+  padding: 18px;
+}
+.game-shell { width: min(720px, 100%); margin: 0 auto; }
+.topbar {
+  display:flex; align-items:center; justify-content:space-between;
+  margin: 0 auto 12px; gap: 12px;
+}
+.small-btn,.icon-btn,.secondary-btn,.hint-btn,.key {
+  border: 0; cursor:pointer; font: inherit; font-weight:800;
+  transition: transform .12s ease, filter .12s ease, background .12s ease;
+}
+button:active { transform: scale(.96); }
+.small-btn { color:white; background:#6548df; padding:10px 15px; border-radius:12px; }
+.icon-btn { width:42px;height:42px;border-radius:50%;background:#fff;color:var(--blue);font-size:20px;box-shadow:0 3px 12px #20305018; }
+.stats { display:flex; gap:10px; }
+.stat { background:#fff; border-radius:14px; padding:8px 13px; box-shadow:0 3px 12px #20305012; }
+.game-card {
+  position:relative; overflow:hidden; padding:clamp(18px,4vw,34px);
+  border:1px solid #e4e9f2; border-radius:25px; text-align:center;
+  background-color:var(--paper);
+  background-image: linear-gradient(#eaf0f8 1px,transparent 1px),linear-gradient(90deg,#eaf0f8 1px,transparent 1px);
+  background-size:28px 28px; box-shadow:0 18px 55px #243b5b16;
+}
+.eyebrow { margin:0; color:#7290ad; letter-spacing:4px; font-size:11px; font-weight:900; }
+h1 { margin:4px 0 10px; color:var(--blue); font: 42px 'Patrick Hand', cursive; }
+.level-row { display:flex; justify-content:center; gap:10px; align-items:center; flex-wrap:wrap; }
+.level-row span { background:#fff; border:1px solid #dce6f2; border-radius:99px; padding:6px 13px; font-size:12px; font-weight:900; letter-spacing:1px; }
+.category { color:#946a00; }
+.drawing-wrap { width:min(290px,85%); margin:12px auto 0; }
+svg { width:100%; height:auto; overflow:visible; }
+.scaffold path { fill:none; stroke:#25282e; stroke-width:7; stroke-linecap:round; stroke-linejoin:round; }
+.person .part { fill:none; stroke:#25282e; stroke-width:6; stroke-linecap:round; stroke-linejoin:round; opacity:0; transition:opacity .25s; }
+.person .part.visible { opacity:1; }
+.word-area { min-height:54px; display:flex; justify-content:center; gap:9px; flex-wrap:wrap; margin:10px 0 2px; }
+.letter-slot { width:34px; height:43px; border-bottom:3px solid #25282e; display:grid; place-items:center; color:var(--blue); font:30px 'Patrick Hand',cursive; }
+.message { min-height:25px; margin:10px 0 14px; color:#56738e; font-weight:700; }
+.keyboard { display:grid; grid-template-columns:repeat(9,minmax(0,1fr)); gap:7px; max-width:550px; margin:0 auto; }
+.key { min-height:43px; border-radius:10px; color:var(--blue); background:#fff; border:1px solid #dce6f2; box-shadow:0 2px 0 #dce6f2; font-size:16px; }
+.key:hover:not(:disabled) { background:#edf6ff; }
+.key:disabled { cursor:default; opacity:.48; box-shadow:none; }
+.key.correct { background:#dff6e9; border-color:#a8e2c2; color:#18774d; opacity:1; }
+.key.wrong { background:#ffe5e8; border-color:#ffc0c7; color:#b62e3b; opacity:1; }
+.action-row { display:flex; justify-content:center; gap:10px; margin-top:19px; flex-wrap:wrap; }
+.hint-btn,.secondary-btn { padding:12px 17px; border-radius:12px; }
+.hint-btn { color:#674900; background:#ffe9a9; }
+.hint-btn span { margin-left:8px; font-size:11px; }
+.secondary-btn { background:#e8f1fb; color:#315b7f; }
+footer { text-align:center; color:#8292a4; font-size:12px; padding:16px 5px; }
+.overlay { position:fixed; inset:0; display:grid; place-items:center; padding:20px; background:#111827a8; z-index:5; }
+.hidden { display:none; }
+.dialog { width:min(380px,100%); padding:28px; border-radius:22px; background:#fff; text-align:center; box-shadow:0 20px 60px #0003; }
+.dialog-icon { font-size:42px; }
+.dialog h2 { margin:8px 0; color:var(--blue); }
+.dialog p { color:#66788a; }
+.dialog-actions { display:flex; justify-content:center; gap:9px; flex-wrap:wrap; margin-top:18px; }
+.dialog-actions button { border:0; border-radius:10px; padding:11px 15px; background:#6548df; color:#fff; font:inherit; font-weight:800; cursor:pointer; }
+.dialog-actions button.alt { background:#e8f1fb; color:#315b7f; }
+@media (max-width:480px) {
+  body { padding:10px; }
+  .game-card { border-radius:18px; padding:17px 12px 20px; }
+  h1 { font-size:36px; }
+  .keyboard { grid-template-columns:repeat(7,minmax(0,1fr)); gap:6px; }
+  .key { min-height:41px; }
+  .letter-slot { width:27px; }
+  .stat { padding:7px 9px; font-size:13px; }
+}
